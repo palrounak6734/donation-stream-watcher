@@ -1,0 +1,13 @@
+{
+  "name": "donation-stream-watcher",
+  "version": "0.1.0-incomplete",
+  "description": "Real-time Stellar Horizon SSE donation listener",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "^13.0.0"
+  }
+}
