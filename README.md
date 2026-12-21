@@ -1,33 +1,26 @@
-# 09. Donation Stream Watcher
+# Donation Stream Watcher
 
-> **Status:** Incomplete / Starter Project (Intentional TODOs for developers to complete)  
-> **Network:** Stellar Testnet (`https://horizon-testnet.stellar.org`)  
-> **Faucet:** `https://friendbot.stellar.org?addr=<PUBLIC_KEY>`
+A real-time **Stellar Testnet** payment listener built on Horizon Server-Sent Events (SSE). Tracks incoming donations with persistent paging cursors, fetches transaction memos, forwards alerts to webhooks, and reconnects automatically with exponential backoff.
 
-## Overview
-Streams live incoming payments on Stellar Testnet using Horizon Server-Sent Events (SSE) for creator/charity donation alerts.
+## Features
+- Streams live incoming payments using Horizon SSE
+- Persists the latest `paging_token` in `cursor.txt` so restarts resume without missing or replaying payments
+- Fetches the parent transaction to attach donor memo messages to each alert
+- Optionally forwards JSON donation alerts to `WEBHOOK_URL`
+- Automatically reconnects on stream errors with exponential backoff (up to 60s)
 
 ## Project Structure
-- `watcher.js`
-- `package.json`
+- `watcher.js` — SSE stream listener, memo resolver, cursor store, and webhook forwarder
+- `package.json` — Project dependencies
 
 ## Setup & Run
-```bash
+```powershell
 npm install
-DONATION_ADDRESS=G... node watcher.js
+$env:DONATION_ADDRESS="G..."
+# Optional:
+$env:WEBHOOK_URL="https://example.com/webhook"
+node watcher.js
 ```
 
-## Incomplete Parts / Known Issues (Developer Tasks)
-Please inspect the codebase and resolve the following items to complete this project:
-
-1. **Persist paging cursor** — `watcher.js`
-   - Save `payment.paging_token` to disk and pass it to `.cursor(...)` on startup.
-2. **Fetch transaction memo** — `watcher.js`
-   - Load the parent transaction via `payment.transaction()` to display donor notes.
-3. **Add webhook notification** — `watcher.js`
-   - POST formatted donation alerts to a configurable `WEBHOOK_URL`.
-4. **Add reconnect backoff** — `watcher.js`
-   - Gracefully recover when the Horizon SSE stream drops.
-
-## Optional Stretch Goals
-- Broadcast alerts over WebSocket to a live OBS overlay HTML page
+## Network
+- **Horizon:** `https://horizon-testnet.stellar.org`
